@@ -96,3 +96,8 @@ https://github.com/inkandale/innkeeper-plugins/releases/download/index/index.tom
 
 To build a release locally, run
 `go run ./internal/publish -out dist -url <release download URL> <folder>`.
+
+## License
+
+These plugins are licensed under the [GNU AGPL v3.0 or later](LICENSE), like
+Innkeeper.
