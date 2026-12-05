@@ -108,6 +108,13 @@ func TestParams(t *testing.T) {
 	}
 }
 
+func TestUnknownSiteNamesTheSitesItReads(t *testing.T) {
+	_, err := importURL(t, sites(t, http.NewServeMux()), "https://example.com/x")
+	if e := rpcErr(t, err); !strings.Contains(e.Message, "example.com") || !strings.Contains(e.Message, "chub.ai, RisuRealm, or Character Tavern") {
+		t.Fatalf("err = %v, want the host and the sites url-import reads", err)
+	}
+}
+
 func TestJanitor(t *testing.T) {
 	_, err := importURL(t, sites(t, http.NewServeMux()), "https://janitorai.com/characters/abc_character-x")
 	if e := rpcErr(t, err); e.Retryable() || !strings.Contains(e.Message, "JanitorAI needs a login") {

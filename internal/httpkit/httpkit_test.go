@@ -110,6 +110,9 @@ func TestNewClientExplainsAnUnreachableLoopbackAddress(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "host.docker.internal") {
 		t.Fatalf("err = %v, want the host.docker.internal hint", err)
 	}
+	if strings.Index(err.Error(), "host.docker.internal") > strings.Index(err.Error(), "dial tcp") {
+		t.Fatalf("err = %v, want the hint before the dial error", err)
+	}
 }
 
 func TestNewClientLeavesOtherFailuresAlone(t *testing.T) {

@@ -1,6 +1,6 @@
 name = "lumiverse"
 title = "Lumiverse"
-version = "0.3.3"
+version = "0.3.4"
 protocol = 1
 command = ["./lumiverse"]
 capabilities = ["push", "pull"]

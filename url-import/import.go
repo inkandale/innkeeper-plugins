@@ -81,7 +81,7 @@ func run(ctx context.Context, f *fetcher, blobTmp string, notify notifyFunc, raw
 	}
 	site, ok := hosts[strings.ToLower(u.Hostname())]
 	if !ok {
-		return nil, protocol.InvalidParams(fmt.Errorf("no importer for %s", u.Hostname()))
+		return nil, protocol.InvalidParams(fmt.Errorf("can't import from %s; paste a link from chub.ai, RisuRealm, or Character Tavern", u.Hostname()))
 	}
 	got, err := site.resolve(ctx, f, u)
 	if err != nil {

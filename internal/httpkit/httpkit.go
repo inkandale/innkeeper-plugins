@@ -37,7 +37,7 @@ func (t loopbackHint) RoundTrip(req *http.Request) (*http.Response, error) {
 	resp, err := t.base.RoundTrip(req)
 	var op *net.OpError
 	if err != nil && errors.As(err, &op) && op.Op == "dial" && loopback(req.URL.Hostname()) {
-		err = fmt.Errorf("%w (%s is the Innkeeper server itself. If Innkeeper runs in Docker, reach an app on the same machine at host.docker.internal or the machine's network address)", err, req.URL.Hostname())
+		err = fmt.Errorf("%s is the Innkeeper server itself. If Innkeeper runs in Docker, reach an app on the same machine at host.docker.internal or the machine's network address (%w)", req.URL.Hostname(), err)
 	}
 	return resp, err
 }
