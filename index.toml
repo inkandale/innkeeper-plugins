@@ -114,12 +114,13 @@ description = "Connects Innkeeper to an AI model, hosted (OpenAI, Anthropic, Gem
 name = "card-lint"
 title = "Card lint"
 category = "Quality"
+recommended = true
 path = "card-lint"
-version = "0.6.0"
+version = "0.6.1"
 protocol = 1
 protocol_version = "1.3"
 capabilities = ["enrich"]
-description = "Free, instant checks on every card, no AI needed: missing fields, too short or too long, repeated text, leftover placeholders, garbled text, and language. Scores new cards as they're imported; run it from the selection bar for cards already in the library."
+description = "Free, instant checks on every card, no AI needed: missing fields, too short or too long, repeated text, leftover placeholders, garbled text, and language. Scores new cards as they're imported or synced; run it from the selection bar for cards already in the library."
 
 [[plugin]]
 name = "crucible"
