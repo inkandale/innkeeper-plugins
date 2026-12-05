@@ -1,6 +1,6 @@
 name = "ai"
 title = "AI"
-version = "0.2.7"
+version = "0.2.8"
 protocol = 1
 command = ["./ai"]
 capabilities = ["ai", "settings"]
@@ -55,7 +55,7 @@ title = "Provides"
 description = "What this connection is for. Test connection checks each one. Quick scoring needs a decision model server; a chat model also scores, more slowly and roughly."
 default = ["chat"]
 items = { type = "string", oneOf = [
-  { const = "chat", title = "Writing (chat)" },
-  { const = "embed", title = "Search by meaning (embeddings)" },
-  { const = "decide", title = "Quick scoring (decision model)" },
+  { const = "chat", title = "Writing (chat)", "x-offers" = "ai.chat" },
+  { const = "embed", title = "Search by meaning (embeddings)", "x-offers" = "ai.embed" },
+  { const = "decide", title = "Quick scoring (decision model)", "x-offers" = "ai.decide" },
 ] }
